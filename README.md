@@ -23,7 +23,7 @@ Several fragment shaders already in the tree carry comments crediting earlier sh
 
 The project file and shaders were checked with glslangValidator and SPIRV-Cross. They have not been compiled with Xcode or `metalc` from this environment, which has no Mac toolchain. Signing and an on-device run still need a Mac.
 
-Previous and Next step through the samples. Drag on the image to update `mouse` (origin at the bottom left, in pixels). `apple` and `raytrace` render at point resolution because their ray marches are expensive.
+Previous and Next step through the samples. Drag on the image to update `mouse` (origin at the bottom left, normalized to `0..1`). `apple` and `raytrace` render at point resolution because their ray marches are expensive.
 
 The GLSL in the bottom panel is the file from `shadertoy/Shaders`. The renderer runs the matching `.metal` file, not the GLSL text.
 

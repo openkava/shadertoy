@@ -17,7 +17,7 @@ void main(void)
     f=400.0*(p.y*0.5+0.5);
     i=200.0+sin(e*g+a/150.0)*20.0;
     d=200.0+cos(f*g/2.0)*18.0+cos(e*g)*7.0;
-    r=sqrt(pow(i-e,2.0)+pow(d-f,2.0));
+    r=max(sqrt((i-e)*(i-e)+(d-f)*(d-f)),1e-5);
     q=f/r;
     e=(r*cos(q))-a/2.0;f=(r*sin(q))-a/2.0;
     d=sin(e*g)*176.0+sin(e*g)*164.0+r;

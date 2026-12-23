@@ -71,7 +71,7 @@ void main( void ) {
                      s-opDisplace(p1-e.yxy),
                      s-opDisplace(p1-e.yyx)));
     float b=dot(n,normalize(prp-p1));
-    vec4 tex=vec4((b*c+pow(b,128.0))*(1.0-f*.01),1.0);
+    vec4 tex=vec4((b*c+pow(max(b,0.0),128.0))*(1.0-f*.01),1.0);
 	tex += vec4(0.99,0.66,0.2,1.0)/f*2.0;
 	vec4 background=vec4(0.0,0,0,1);
 	

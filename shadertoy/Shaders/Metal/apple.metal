@@ -56,7 +56,10 @@ float2 intersect(thread const float3& ro, thread const float3& rd)
     {
         return float2(-1.0);
     }
-    t -= ((dt * nh) / (nh - lh));
+    if (nh != lh)
+    {
+        t -= ((dt * nh) / (nh - lh));
+    }
     return float2(t, lm);
 }
 
@@ -244,7 +247,7 @@ fragment shader_apple_out shader_apple(constant ShaderUniforms& _626 [[buffer(0)
         float amb = 0.5 + (0.5 * nor.y);
         float dif = max(dot(nor, lig), 0.0);
         float bac = max(0.20000000298023223876953125 + (0.800000011920928955078125 * dot(nor, float3(-lig.x, lig.y, -lig.z))), 0.0);
-        float rim = pow(1.0 + dot(nor, rd), 3.0);
+        float rim = pow(max(1.0 + dot(nor, rd), 0.0), 3.0);
         float spe = pow(clamp(dot(lig, ref), 0.0, 1.0), 16.0);
         float3 param_3 = pos;
         float3 param_4 = lig;
@@ -277,9 +280,9 @@ fragment shader_apple_out shader_apple(constant ShaderUniforms& _626 [[buffer(0)
         }
         col += (((float3(1.0, 0.9700000286102294921875, 0.85000002384185791015625) * (0.60000002384185791015625 * rim)) * amb) * amb);
         col += (((float3(1.0) * (0.60000002384185791015625 * pow(spe, pro.y))) * pro.x) * sh);
-        col = (col * 0.300000011920928955078125) + (sqrt(col) * 0.699999988079071044921875);
+        col = (col * 0.300000011920928955078125) + (sqrt(max(col, float3(0.0))) * 0.699999988079071044921875);
     }
-    col *= (0.25 + (0.75 * pow((((16.0 * q.x) * q.y) * (1.0 - q.x)) * (1.0 - q.y), 0.1500000059604644775390625)));
+    col *= (0.25 + (0.75 * pow(max((((16.0 * q.x) * q.y) * (1.0 - q.x)) * (1.0 - q.y), 0.0), 0.1500000059604644775390625)));
     out.fragColor = float4(col, 1.0);
     return out;
 }

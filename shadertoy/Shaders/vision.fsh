@@ -22,7 +22,9 @@ const float smoothness = 0.05;
 float sharpen(float v, float dist)
 {
     //return pow(v*0.5+0.5 + bias, sharpness);
-    float d = smoothness + pow(1. - dist,4.) * 0.5;
+    float t = 1. - dist;
+    float t2 = t * t;
+    float d = smoothness + (t2 * t2) * 0.5;
     return smoothstep(0.5 - d,.5 + d, v);
 }
 
@@ -49,10 +51,10 @@ void main( void ) {
         ao *= clamp(abspos.x*abspos.x, 0., 1.);
 	} else {
         mx = sharpen(abs(pos.y*2. - 1.), depth);
-        ao = 1. - abspos.x / abspos.y;
+        ao = 1. - abspos.x / max(abspos.y, 1e-5);
         ao *= clamp(abspos.y*abspos.y, 0., 1.);
 	}
 	color.rgb = mix(vec3(0.1, 0.3, 0.1), vec3( .9, .3, 0.1 ), mx);
-	color.rgb *= pow(ao, 0.35);
+	color.rgb *= pow(max(ao, 0.0), 0.35);
 	gl_FragColor = color;
 }

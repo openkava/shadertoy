@@ -139,7 +139,7 @@ vec2 intersect( in vec3 ro, in vec3 rd )
     }
 
     if( nh>0.0 ) return vec2(-1.0);
-    t = t - dt*nh/(nh-lh);
+    if( nh!=lh ) t = t - dt*nh/(nh-lh);
 
     return vec2(t,lm);
 }
@@ -198,7 +198,7 @@ void main(void)
         float amb = 0.5 + 0.5*nor.y;
         float dif = max(dot(nor,lig),0.0);
         float bac = max(0.2 + 0.8*dot(nor,vec3(-lig.x,lig.y,-lig.z)),0.0);
-        float rim = pow(1.0+dot(nor,rd),3.0);
+        float rim = pow(max(1.0+dot(nor,rd),0.0),3.0);
         float spe = pow(clamp(dot(lig,ref),0.0,1.0),16.0);
 
         // shadow
@@ -222,10 +222,10 @@ void main(void)
         col += 0.60*rim*vec3(1.0,0.97,0.85)*amb*amb;
         col += 0.60*pow(spe,pro.y)*vec3(1.0)*pro.x*sh;
 
-        col = 0.3*col + 0.7*sqrt(col);
+        col = 0.3*col + 0.7*sqrt(max(col,0.0));
     }
 
-    col *= 0.25 + 0.75*pow( 16.0*q.x*q.y*(1.0-q.x)*(1.0-q.y), 0.15 );
+    col *= 0.25 + 0.75*pow( max(16.0*q.x*q.y*(1.0-q.x)*(1.0-q.y),0.0), 0.15 );
 
     gl_FragColor = vec4(col,1.0);
 }    
