@@ -85,9 +85,17 @@
     if (self.sampleIndex < 0 || self.sampleIndex >= (NSInteger)samples.count) {
         return;
     }
-    CGFloat scale = samples[self.sampleIndex].lowResolution ? 1.0 : UIScreen.mainScreen.scale;
+    CGFloat displayScale = self.view.window.screen.scale;
+    if (displayScale <= 0.0) {
+        displayScale = self.traitCollection.displayScale;
+    }
+    if (displayScale <= 0.0) {
+        displayScale = 1.0;
+    }
+    CGFloat scale = samples[self.sampleIndex].lowResolution ? 1.0 : displayScale;
     if (self.metalView.contentScaleFactor != scale) {
         self.metalView.contentScaleFactor = scale;
+        [self.metalView setNeedsLayout];
     }
 }
 
@@ -123,7 +131,7 @@
     } else {
         self.sourceView.text = @"Shader source was not found in the app bundle.";
     }
-    [self.sourceView scrollRangeToVisible:NSMakeRange(0, 0)];
+    [self.sourceView setContentOffset:CGPointZero animated:NO];
 }
 
 @end

@@ -41,7 +41,7 @@ fragment shader_heart_out shader_heart(constant ShaderUniforms& _19 [[buffer(0)]
     float r = length(p);
     float h = abs(a);
     float d = (((13.0 * h) - ((22.0 * h) * h)) + (((10.0 * h) * h) * h)) / (6.0 - (5.0 * h));
-    float f = step(r, d) * pow(1.0 - (r / d), 0.25);
+    float f = step(r, d) * pow(max(1.0 - (r / max(d, 1e-5)), 0.0), 0.25);
     out.fragColor = float4(f, 0.0, 0.0, 1.0);
     return out;
 }

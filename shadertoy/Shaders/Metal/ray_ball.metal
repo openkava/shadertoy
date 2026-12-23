@@ -73,7 +73,7 @@ fragment shader_ray_ball_out shader_ray_ball(constant ShaderUniforms& _69 [[buff
     float3 param_3 = p1 - float3(0.0, 0.0, 0.100000001490116119384765625);
     float3 n = normalize(float3(s - opDisplace(param_1), s - opDisplace(param_2), s - opDisplace(param_3)));
     float b = dot(n, normalize(prp - p1));
-    float4 tex = float4(((c * b) + float3(pow(b, 128.0))) * (1.0 - (f * 0.00999999977648258209228515625)), 1.0);
+    float4 tex = float4(((c * b) + float3(pow(max(b, 0.0), 128.0))) * (1.0 - (f * 0.00999999977648258209228515625)), 1.0);
     tex += ((float4(0.9900000095367431640625, 0.660000026226043701171875, 0.20000000298023223876953125, 1.0) / float4(f)) * 2.0);
     float4 background = float4(0.0, 0.0, 0.0, 1.0);
     float4 Color = select(background, tex, bool4(f < 16.0));

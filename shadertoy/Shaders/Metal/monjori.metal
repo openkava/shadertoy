@@ -38,7 +38,7 @@ fragment shader_monjori_out shader_monjori(constant ShaderUniforms& _20 [[buffer
     float f = 400.0 * ((p.y * 0.5) + 0.5);
     float i = 200.0 + (sin((e * g) + (a / 150.0)) * 20.0);
     float d = (200.0 + (cos((f * g) / 2.0) * 18.0)) + (cos(e * g) * 7.0);
-    float r = sqrt(pow(i - e, 2.0) + pow(d - f, 2.0));
+    float r = max(sqrt(((i - e) * (i - e)) + ((d - f) * (d - f))), 1e-5);
     float q = f / r;
     e = (r * cos(q)) - (a / 2.0);
     f = (r * sin(q)) - (a / 2.0);

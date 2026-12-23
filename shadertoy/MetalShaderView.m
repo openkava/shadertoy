@@ -137,14 +137,18 @@ static NSString *const ShaderToyErrorDomain = @"ShaderToy";
 }
 
 - (void)updateMouseWithTouch:(UITouch *)touch {
-    CGPoint point = [touch locationInView:self];
-    CGSize bounds = self.bounds.size;
-    CGSize drawable = self.drawableSize;
-    if (bounds.width < 1.0 || bounds.height < 1.0 || drawable.width < 1.0 || drawable.height < 1.0) {
+    if (!touch) {
         return;
     }
-    float x = (float)(point.x / bounds.width) * (float)drawable.width;
-    float y = (float)(1.0 - (point.y / bounds.height)) * (float)drawable.height;
+    CGPoint point = [touch locationInView:self];
+    CGSize bounds = self.bounds.size;
+    if (bounds.width < 1.0 || bounds.height < 1.0) {
+        return;
+    }
+    float x = (float)(point.x / bounds.width);
+    float y = (float)(1.0 - (point.y / bounds.height));
+    x = x < 0.0f ? 0.0f : (x > 1.0f ? 1.0f : x);
+    y = y < 0.0f ? 0.0f : (y > 1.0f ? 1.0f : y);
     self.mouse = (simd_float2){x, y};
 }
 
@@ -185,7 +189,13 @@ static NSString *const ShaderToyErrorDomain = @"ShaderToy";
     memcpy(bytes, &uniforms, sizeof(uniforms));
 
     id<MTLCommandBuffer> buffer = [self.commandQueue commandBuffer];
+    if (!buffer) {
+        return;
+    }
     id<MTLRenderCommandEncoder> encoder = [buffer renderCommandEncoderWithDescriptor:pass];
+    if (!encoder) {
+        return;
+    }
     [encoder setRenderPipelineState:self.pipeline];
     [encoder setFragmentBytes:bytes length:sizeof(bytes) atIndex:0];
     [encoder drawPrimitives:MTLPrimitiveTypeTriangle vertexStart:0 vertexCount:3];
